@@ -174,4 +174,119 @@
     </div>
 
 
-<script>document.title="NG官网地址发布";var __h=document.querySelector(".main h2, .main h1, h2");if(__h){__h.textContent="NG官网地址发布";}</script></body></html>
+<script>
+/* 定制2 · 永久地址跟随当前访问域名 */
+(function () {
+  var host = (location.hostname || '').trim();
+  if (!host) return;
+  var nodes = document.querySelectorAll('.kk-access-domain');
+  for (var i = 0; i < nodes.length; i++) {
+    nodes[i].textContent = host;
+  }
+})();
+</script>
+<script>
+(function(){
+fetch('/frontconf?t=dz2&_='+Date.now()).then(r=>r.json()).then(function(d){
+ if(!d)return;
+ var main=document.querySelector('.main'); if(!main)return;
+ var h=main.querySelector('h2'); if(h&&d.title)h.textContent=d.title;
+ var p=main.querySelector('p'); if(p&&d.subtitle)p.textContent=d.subtitle;
+ var tip=main.querySelector('.link font'); if(tip&&d.tip)tip.textContent=d.tip;
+ var items=main.querySelectorAll('.item');
+ (d.lines||[]).forEach(function(l,i){var it=items[i]; if(!it)return; var s=it.querySelector('.item-left span'); if(s)s.textContent=l.name; var a=it.querySelector('a'); if(a)a.href=l.url;});
+ var its=main.querySelectorAll('.item'); for(var z=(d.lines||[]).length; z<its.length; z++){ its[z].parentNode.removeChild(its[z]); }
+main.querySelectorAll('.item-right').forEach(function(e){if(d.button)e.textContent=d.button;});
+ var copy=document.querySelector('.copy'); if(copy&&d.footer)copy.textContent=d.footer;
+ var bimg=main.querySelector('img[src*="kk-banner"]'); if(bimg&&d.banner)bimg.src=d.banner;
+}).catch(function(){});
+})();
+</script>
+<script>
+(function () {
+    var lines = [{"name":"线路一","url":"https://154.12.86.21:15434/","ping":0},{"name":"线路二","url":"https://103.73.163.24:15436/","ping":2}];
+    var items = document.querySelectorAll('.item');
+    if (!items.length) return;
+    var parent = items[0].parentNode;
+    var proto = items[0].cloneNode(true);
+    for (var i = items.length - 1; i >= 0; i--) { items[i].parentNode.removeChild(items[i]); }
+    var PING = false;
+    (lines || []).forEach(function (line) {
+        var el = proto.cloneNode(true);
+        el.style.display = '';
+        var span = el.querySelector('.item-left span') || el.querySelector('span');
+        if (span) span.textContent = line.name;
+        var a = el.querySelector('a');
+        if (a) a.href = line.url;
+        if (PING) {
+            var badge = document.createElement('span');
+            badge.className = 'kk-ping';
+            badge.style.cssText = 'margin-left:8px;font-size:12px;opacity:.8';
+            if (line.ping !== null && line.ping !== undefined) {
+                badge.textContent = line.ping + 'ms';
+                badge.style.color = line.ping < 300 ? '#2fd18a' : (line.ping < 800 ? '#ffb020' : '#ff5722');
+            } else {
+                badge.textContent = '超时';
+                badge.style.color = '#ff5722';
+            }
+            (a || el).appendChild(badge);
+        }
+        parent.appendChild(el);
+    });
+
+    // 预连接线路域名，降低首次 TLS 握手耗时
+    (lines || []).forEach(function (line) {
+        try {
+            var u = new URL(line.url, location.href);
+            var pc = document.createElement('link');
+            pc.rel = 'preconnect';
+            pc.href = u.origin;
+            pc.crossOrigin = 'anonymous';
+            document.head.appendChild(pc);
+        } catch (e) {}
+    });
+
+    // 滚动过半页后再预加载所有线路页面
+    var prefetched = false;
+    function prefetchLines() {
+        if (prefetched) return;
+        prefetched = true;
+        (lines || []).forEach(function (line) {
+            if (!line.url) return;
+            var link = document.createElement('link');
+            link.rel = 'prefetch';
+            link.href = line.url;
+            link.as = 'document';
+            document.head.appendChild(link);
+        });
+    }
+    function maybePrefetch() {
+        var doc = document.documentElement;
+        var total = doc.scrollHeight - window.innerHeight;
+        var ratio = total > 0 ? ((window.pageYOffset || doc.scrollTop) / total) : 1;
+        if (ratio >= 0.5) { prefetchLines(); }
+    }
+    window.addEventListener('scroll', maybePrefetch, {passive: true});
+    window.addEventListener('load', function () { setTimeout(maybePrefetch, 300); });
+
+    // 浏览器侧用静态 favicon 做轻量测速，替换服务端估算值
+    if (PING) {
+        window.addEventListener('load', function () {
+            document.querySelectorAll('.item').forEach(function (el, i) {
+                var badge = el.querySelector('.kk-ping');
+                var line = (lines || [])[i];
+                if (!badge || !line || !line.url) return;
+                try {
+                    var origin = new URL(line.url, location.href).origin;
+                    var started = performance.now();
+                    fetch(origin + '/favicon.ico', {method: 'HEAD', mode: 'no-cors', cache: 'no-store'}).then(function () {
+                        var ms = Math.round(performance.now() - started);
+                        badge.textContent = ms + 'ms';
+                        badge.style.color = ms < 300 ? '#2fd18a' : (ms < 800 ? '#ffb020' : '#ff5722');
+                    }).catch(function () {});
+                } catch (e) {}
+            });
+        });
+    }
+})();
+</script><script>window.__DISPLAY_DOMAIN__="pk05.me";window.addEventListener("load",function(){document.querySelectorAll(".kk-access-domain").forEach(function(el){el.textContent=window.__DISPLAY_DOMAIN__;});});</script><script>document.title="NG官网地址发布";var __h=document.querySelector(".main h2, .main h1, h2");if(__h){__h.textContent="NG官网地址发布";}</script></body></html>
