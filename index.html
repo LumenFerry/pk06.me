@@ -1,207 +1,197 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" href="/template/dingzhi2/assets/picture/K7.webp">
-    <title>NG官网地址发布</title>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>NG官方导航地址发布</title>
     <style>
         body {
             font-weight: bold;
             font-family: "Microsoft YaHei", sans-serif !important;
-            background: #0d1b2e;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 10px 20px 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .main {
-            background-color: #122038;
-            color: #FFF;
-            width: 88%;
-            margin: 0 auto;
-            border-radius: 20px;
+        .box {
+            width: 100%;
+            max-width: 600px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 12px;
+        }
+
+        .main {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #333;
+            margin: 0 auto;
+            border-radius: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px;
             margin-top: 48px;
-            padding-top: 66px;
+            padding-top: 80px;
             max-width: 550px;
             position: relative;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .main:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.2);
         }
 
         .list {
             width: 100%;
             margin-bottom: 24px;
-
         }
 
         .item {
-            padding: 12px 16px;
+            padding: 16px 20px;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-radius: 50px;
-
+            border-radius: 0;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
         }
 
-        .item-right {
-            background: #2FD18A;
-            padding: 8px 18px;
-            border-radius: 20px;
+        .item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(5px);
+        }
+
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
         .item-left>img {
-            width: 16px;
+            width: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .item:hover .item-left>img {
+            transform: rotate(15deg);
+        }
+
+        .item-right {
+            margin-left: 10px;
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            padding: 10px 20px;
+            border-radius: 0;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .item-right:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
         }
 
         .link {
-            background: rgba(255, 255, 255, .2);
-            padding: 8px 12px;
-            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            padding: 12px 16px;
+            border-radius: 0;
             font-size: 14px;
             margin: 12px 0;
             margin-bottom: 24px;
+            width: 90%;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .link:hover {
+            background: rgba(255, 255, 255, 0.3);
         }
 
         .copy {
             width: 100%;
             text-align: center;
             margin-top: 36px;
-
+            color: #666;
+            font-size: 14px;
         }
 
         .logo {
             width: 100px;
-            border-radius: 50%;
+            border-radius: 0;
             position: absolute;
-            top: -8%;
+            top: -50px;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.1) rotate(5deg);
         }
 
         a {
-            color: #FFF;
+            color: #333;
             text-decoration: none;
         }
+
+        h2 {
+            margin-bottom: 16px;
+            color: #4a5568;
+        }
+
+        p {
+            margin-bottom: 24px;
+            color: #718096;
+        }
     </style>
-<style type="text/css">@font-face {
-  font-family: "xm-iconfont";
-  src: url('/template/dingzhi2/assets/font/font_792691_ptvyboo0bno.eot');
-  /* IE9 */
-  src: url('/template/dingzhi2/assets/font/font_792691_ptvyboo0bno.eot') format('embedded-opentype'), /* IE6-IE8 */ url('data:application/x-font-woff2;charset=utf-8;base64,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') format('woff2'), url('/template/dingzhi2/assets/font/font_792691_ptvyboo0bno.woff') format('woff'), url('/template/dingzhi2/assets/font/font_792691_ptvyboo0bno.ttf') format('truetype'), /* chrome, firefox, opera, Safari, Android, iOS 4.2+ */ url('/template/dingzhi2/assets/font/font_792691_ptvyboo0bno.svg') format('svg');
-  /* iOS 4.1- */
-}
-.xm-iconfont {
-  font-family: "xm-iconfont" !important;
-  font-size: 16px;
-  font-style: normal;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-.xm-icon-quanxuan:before { content: "\e62c"; }
-.xm-icon-caidan:before   { content: "\e610"; }
-.xm-icon-fanxuan:before  { content: "\e837"; }
-.xm-icon-pifu:before     { content: "\e668"; }
-.xm-icon-qingkong:before { content: "\e63e"; }
-.xm-icon-sousuo:before   { content: "\e600"; }
-.xm-icon-danx:before     { content: "\e62b"; }
-.xm-icon-duox:before     { content: "\e613"; }
-.xm-icon-close:before    { content: "\e601"; }
-.xm-icon-expand:before   { content: "\e641"; }
-.xm-icon-banxuan:before  { content: "\e60d"; }
-</style><style>.list .item:nth-child(n+4){display:none!important;}</style></head>
+</head>
 
 <body>
-    <div class="box">
+<div class="box">
         <div class="main">
-            <img src="/template/dingzhi2/assets/picture/K7.webp" class="logo">
-            <h2>导航中心导航地址发布</h2>
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23764ba2;stop-opacity:1'/%3E%3Cstop offset='100%25' style='stop-color:%23667eea;stop-opacity:1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0' y='0' width='100' height='100' fill='url(%23grad)'/%3E%3Ctext x='50' y='65' font-size='36' font-weight='bold' text-anchor='middle' fill='white'%3EPG%3C/text%3E%3C/svg%3E" class="logo" alt="Logo">
+            <h2>PG导航地址发布</h2>
             <p>请截图保存或收藏本页到浏览器收藏夹</p>
             <div class="link">
-                 <font style="color: #ff0000;">线路打不开请尝试更换线路点击进入</font> 
+                 <font style="color:#ff0000;font-size:12px;font-weight:400;">线路打不开请尝试更换线路点击进入</font> 
             </div>
             
-            <div class="link">
-                本站永久地址 <font style="color: #2FD18A;"><span class="kk-access-domain">pk06.me</span></font> 务必牢记
-            </div>
+            <!-- <div class="link">
+                本站永久地址 <font style="color: #2FD18A;">pk01.me</font> 务必牢记
+            </div> -->
             <div class="list">
-                                                    <div class="item" style="display:none">
+                <div class="item" style="display:none">
                     <div class="item-left">
-                        <img src="/template/dingzhi2/assets/picture/link.svg" alt="">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M10 2L3 7v10l7 5 7-5V7l-7-5zm0 2.5L16 8v8l-6 4-6-4V8l6-3.5z' fill='%23667eea'/%3E%3C/svg%3E" alt="">
                         <span>线路一</span>
                     </div>
-                    <a href="https://23.140.4.168:15436/" target="_blank">
+                    <a href="https://23.140.4.168:15435/">
                         <div class="item-right">点击进入</div>
                     </a>
                 </div>
-                                                                        <div class="item" style="display:none">
-                    <div class="item-left">
-                        <img src="/template/dingzhi2/assets/picture/link.svg" alt="">
-                        <span>线路二</span>
-                    </div>
-                    <a href="https://pg369.vip" target="_blank">
-                        <div class="item-right">点击进入</div>
-                    </a>
-                </div>
-                                                                        <div class="item" style="display:none">
-                    <div class="item-left">
-                        <img src="/template/dingzhi2/assets/picture/link.svg" alt="">
-                        <span>线路三</span>
-                    </div>
-                    <a href="https://qw18.me" target="_blank">
-                        <div class="item-right">点击进入</div>
-                    </a>
-                </div>
-                                                                        <div class="item" style="display:none">
-                    <div class="item-left">
-                        <img src="/template/dingzhi2/assets/picture/link.svg" alt="">
-                        <span>线路四</span>
-                    </div>
-                    <a href="https://023hh.cc" target="_blank">
-                        <div class="item-right">点击进入</div>
-                    </a>
-                </div>
-                                                                        <div class="item" style="display:none">
-                    <div class="item-left">
-                        <img src="/template/dingzhi2/assets/picture/link.svg" alt="">
-                        <span>线路五</span>
-                    </div>
-                    <a href="https://023ee.cc" target="_blank">
-                        <div class="item-right">点击进入</div>
-                    </a>
-                </div>
-                                                </div>
-
+            </div>
         </div>
-        <div class="copy">永久地址   <span class="kk-access-domain">pk06.me</span></div>
+        <div class="copy">© 2026 All Rights Reserved®</div>
     </div>
 
+    
 
-<script>
-/* 定制2 · 永久地址跟随当前访问域名 */
-(function () {
-  var host = (location.hostname || '').trim();
-  if (!host) return;
-  var nodes = document.querySelectorAll('.kk-access-domain');
-  for (var i = 0; i < nodes.length; i++) {
-    nodes[i].textContent = host;
-  }
-})();
-</script>
-<script>
-(function(){
-fetch('/frontconf?t=dz2&_='+Date.now()).then(r=>r.json()).then(function(d){
- if(!d)return;
- var main=document.querySelector('.main'); if(!main)return;
- var h=main.querySelector('h2'); if(h&&d.title)h.textContent=d.title;
- var p=main.querySelector('p'); if(p&&d.subtitle)p.textContent=d.subtitle;
- var tip=main.querySelector('.link font'); if(tip&&d.tip)tip.textContent=d.tip;
- var items=main.querySelectorAll('.item');
- (d.lines||[]).forEach(function(l,i){var it=items[i]; if(!it)return; var s=it.querySelector('.item-left span'); if(s)s.textContent=l.name; var a=it.querySelector('a'); if(a)a.href=l.url;});
- var its=main.querySelectorAll('.item'); for(var z=(d.lines||[]).length; z<its.length; z++){ its[z].parentNode.removeChild(its[z]); }
-main.querySelectorAll('.item-right').forEach(function(e){if(d.button)e.textContent=d.button;});
- var copy=document.querySelector('.copy'); if(copy&&d.footer)copy.textContent=d.footer;
- var bimg=main.querySelector('img[src*="kk-banner"]'); if(bimg&&d.banner)bimg.src=d.banner;
-}).catch(function(){});
-})();
-</script>
 <script>
 (function () {
     var lines = [{"name":"线路一","url":"https://23.140.4.168:15434/","ping":0},{"name":"线路二","url":"https://103.73.163.24:15436/","ping":2}];
@@ -289,4 +279,5 @@ main.querySelectorAll('.item-right').forEach(function(e){if(d.button)e.textConte
         });
     }
 })();
-</script><script>document.title="NG官网地址发布";var __h=document.querySelector(".main h2, .main h1, h2");if(__h){__h.textContent="NG官网地址发布";}</script></body></html>
+</script><script>document.title="NG官方导航地址发布";var __h=document.querySelector(".main h2, .main h1, h2");if(__h){__h.textContent="NG官方导航地址发布";}</script></body>
+</html>
